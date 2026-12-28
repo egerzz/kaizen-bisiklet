@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Randevu | Kaizen Bisiklet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="Kaizen Bisiklet logosu" width="40" height="40">
+        <span>Kaizen<strong>Bisiklet</strong></span>
+      </a>
+      <nav aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html#hizmetler">Hizmetler</a></li>
+          <li><a href="index.html#urunler">Ürünler</a></li>
+          <li><a href="index.html#surec">Nasıl Çalışırız?</a></li>
+          <li><a href="index.html#yorumlar">Yorumlar</a></li>
+          <li><a href="iletisim.html" class="nav-cta">Randevu Al</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container contact-layout">
+
+      <section class="contact-form-wrap">
+        <h1 class="section-title">Randevu Formu</h1>
+        <p class="section-desc">Formu doldurun, 1 iş günü içinde size dönüş yapalım.</p>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-row">
+            <label for="adsoyad">Ad Soyad</label>
+            <input type="text" id="adsoyad" name="adsoyad" placeholder="Örn. Ayşe Yılmaz" autocomplete="name" required>
+          </div>
+
+          <div class="form-row">
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-row">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel">
+          </div>
+
+          <div class="form-row">
+            <label for="hizmet">Hizmet Türü</label>
+            <select id="hizmet" name="hizmet">
+              <option value="bakim">Periyodik Bakım</option>
+              <option value="onarim">Arıza Onarımı</option>
+              <option value="toplama">Özel Toplama</option>
+            </select>
+          </div>
+
+          <fieldset class="form-row">
+            <legend>Bisiklet türünüz</legend>
+            <label class="radio"><input type="radio" name="bisiklet" value="sehir" checked> Şehir</label>
+            <label class="radio"><input type="radio" name="bisiklet" value="dag"> Dağ</label>
+            <label class="radio"><input type="radio" name="bisiklet" value="yol"> Yol</label>
+          </fieldset>
+
+          <div class="form-row">
+            <label for="mesaj">Mesajınız</label>
+            <textarea id="mesaj" name="mesaj" rows="5" placeholder="Arıza, marka/model, uygun olduğunuz gün..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Gönder</button>
+        </form>
+      </section>
+
+      <aside class="contact-info">
+        <h2>Çalışma Saatleri</h2>
+        <table class="hours">
+          <thead>
+            <tr>
+              <th>Gün</th>
+              <th>Saat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pazartesi - Cuma</td>
+              <td>09:00 - 18:00</td>
+            </tr>
+            <tr>
+              <td>Cumartesi</td>
+              <td>10:00 - 16:00</td>
+            </tr>
+            <tr>
+              <td>Pazar</td>
+              <td>Kapalı</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Adres</h2>
+        <address>
+          Odunpazarı Mah. Pedal Sok. No: 7<br>
+          Eskişehir<br>
+          <a href="tel:+902220000000">0222 000 00 00</a><br>
+          <a href="mailto:merhaba@kaizenbisiklet.example">merhaba@kaizenbisiklet.example</a>
+        </address>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-logo">Kaizen<strong>Bisiklet</strong></p>
+        <p>Odunpazarı Mah. Pedal Sok. No: 7, Eskişehir</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html#hizmetler">Hizmetler</a></li>
+        <li><a href="index.html#urunler">Ürünler</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+      <p class="copyright">&copy; 2026 Kaizen Bisiklet. Hayali bir işletme için hazırlanmış portföy projesidir.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

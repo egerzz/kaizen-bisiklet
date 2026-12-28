@@ -1,0 +1,11 @@
+# Gizli ayarlar
+.env
+.env.*
+
+# Bağımlılıklar
+node_modules/
+
+# Test çıktıları ve sistem dosyaları
+.playwright-mcp/
+.DS_Store
+Thumbs.db
