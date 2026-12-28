@@ -35,6 +35,26 @@ function setupMenu() {
 }
 
 /* ---------- RANDEVU FORMU ---------- */
+// Ürün kartlarındaki "Bilgi al" bağlantıları: iletisim.html?urun=...
+const PRODUCTS = {
+  "sehir-bisikleti": { name: "Şehir Bisikleti", bike: "sehir" },
+  "dag-bisikleti": { name: "Dağ Bisikleti", bike: "dag" },
+  "yol-bisikleti": { name: "Yol Bisikleti", bike: "yol" },
+  "kask": { name: "Bisiklet Kaskı" },
+  "far-seti": { name: "Far Seti" },
+  "kilit": { name: "U Kilit" },
+};
+
+function prefillProduct(form) {
+  const slug = new URLSearchParams(window.location.search).get("urun");
+  if (!slug || !Object.hasOwn(PRODUCTS, slug)) return;
+
+  const product = PRODUCTS[slug];
+  form.elements.hizmet.value = "urun";
+  form.elements.mesaj.value = `${product.name} hakkında bilgi almak istiyorum.`;
+  if (product.bike) form.elements.bisiklet.value = product.bike;
+}
+
 function getFieldError(field) {
   const value = field.value.trim();
 
@@ -93,6 +113,8 @@ function setupForm() {
     showFieldError(field, message);
     return !message;
   };
+
+  prefillProduct(form);
 
   // Tarayıcının kendi uyarıları yerine alanın altındaki mesajlar kullanılır
   form.noValidate = true;
