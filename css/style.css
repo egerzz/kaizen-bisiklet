@@ -13,6 +13,8 @@
   --color-bg-alt: #1c2127;
   --color-surface: #242b33;
   --color-border: #3a444f;
+  --color-field-border: #82909e;
+  --color-error: #ff8a80;
   --color-text: #f4f5f0;
   --color-muted: #aab3bd;
   --color-on-primary: #15181c;
@@ -117,6 +119,10 @@ a {
 }
 
 .btn-outline {
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
   border: 2px solid var(--color-text);
   color: var(--color-text);
 }
@@ -439,12 +445,12 @@ a {
   font-weight: 600;
 }
 
-.form-row input,
+.form-row input:not([type="radio"]),
 .form-row select,
 .form-row textarea {
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-field-border);
   background-color: var(--color-bg);
   color: var(--color-text);
   border-radius: 10px;
@@ -458,15 +464,83 @@ a {
   border-color: transparent;
 }
 
+.form-row ::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.form-row [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  color: var(--color-error);
+  font-size: 0.95rem;
+}
+
+.form-note {
+  margin-bottom: 20px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.required {
+  color: var(--color-primary);
+}
+
+.form-row legend {
+  margin-bottom: 6px;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-row .radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.form-row .radio:has(:checked) {
+  border-color: var(--color-primary);
+}
+
 .radio input {
+  width: 18px;
+  height: 18px;
   accent-color: var(--color-primary);
 }
 
-.radio {
-  font-weight: 400 !important;
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.form-result {
+  padding: 32px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.form-result:focus {
+  outline: none;
+}
+
+.form-result h2 {
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+}
+
+.form-result p {
+  max-width: 48ch;
+  margin-bottom: 24px;
 }
 
 .contact-info h2 {

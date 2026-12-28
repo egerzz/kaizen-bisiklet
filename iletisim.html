@@ -42,19 +42,21 @@
         <p class="section-desc">Formu doldurun, 1 iş günü içinde size dönüş yapalım.</p>
 
         <form class="contact-form" action="#" method="post">
+          <p class="form-note"><span class="required">*</span> işaretli alanlar zorunludur.</p>
+
           <div class="form-row">
-            <label for="adsoyad">Ad Soyad</label>
+            <label for="adsoyad">Ad Soyad <span class="required" aria-hidden="true">*</span></label>
             <input type="text" id="adsoyad" name="adsoyad" placeholder="Örn. Ayşe Yılmaz" autocomplete="name" required>
           </div>
 
           <div class="form-row">
-            <label for="eposta">E-posta</label>
+            <label for="eposta">E-posta <span class="required" aria-hidden="true">*</span></label>
             <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
           </div>
 
           <div class="form-row">
             <label for="telefon">Telefon</label>
-            <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel">
+            <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel" pattern="[0-9+\s\(\)\-]{10,20}" title="Örn. 0532 123 45 67">
           </div>
 
           <div class="form-row">
@@ -68,9 +70,11 @@
 
           <fieldset class="form-row">
             <legend>Bisiklet türünüz</legend>
-            <label class="radio"><input type="radio" name="bisiklet" value="sehir" checked> Şehir</label>
-            <label class="radio"><input type="radio" name="bisiklet" value="dag"> Dağ</label>
-            <label class="radio"><input type="radio" name="bisiklet" value="yol"> Yol</label>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="bisiklet" value="sehir" checked> Şehir</label>
+              <label class="radio"><input type="radio" name="bisiklet" value="dag"> Dağ</label>
+              <label class="radio"><input type="radio" name="bisiklet" value="yol"> Yol</label>
+            </div>
           </fieldset>
 
           <div class="form-row">
@@ -80,6 +84,12 @@
 
           <button type="submit" class="btn btn-primary">Gönder</button>
         </form>
+
+        <div class="form-result" tabindex="-1" hidden>
+          <h2>Formunuz eksiksiz</h2>
+          <p>Bu site bir portföy demosu olduğu için bilgileriniz hiçbir yere gönderilmedi ve kaydedilmedi.</p>
+          <button type="button" class="btn btn-outline">Forma dön</button>
+        </div>
       </section>
 
       <aside class="contact-info">
