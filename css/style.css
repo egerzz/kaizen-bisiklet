@@ -1,8 +1,9 @@
 /* =========================================================
    KAIZEN BİSİKLET - ANA STİL DOSYASI
    Bölümler: Değişkenler, Reset, Genel, Header, Hero,
-   Hizmetler, Ürünler, Süreç, Yorumlar, İletişim, Footer,
-   Responsive, Azaltılmış hareket
+   Hizmetler, Paketler, Ürünler, Süreç, Yorumlar, SSS,
+   İletişim, Footer, Animasyonlar, Responsive,
+   Azaltılmış hareket
    ========================================================= */
 
 /* ---------- DEĞİŞKENLER ---------- */
@@ -52,7 +53,8 @@ section[id] {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -373,6 +375,7 @@ main:focus {
 }
 
 .service h3,
+.plan-card h3,
 .product-body h3,
 .steps h3 {
   font-family: var(--font-heading);
@@ -382,6 +385,63 @@ main:focus {
 
 .service p {
   color: var(--color-muted);
+}
+
+/* ---------- BAKIM PAKETLERİ ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.plan-featured {
+  border-color: var(--color-primary);
+}
+
+.plan-card .badge {
+  top: -13px;
+  left: 32px;
+}
+
+.plan-price {
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.plan-list {
+  margin-bottom: 28px;
+  color: var(--color-muted);
+  list-style: none;
+}
+
+.plan-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plan-list li::before {
+  content: "✓" / "";
+  margin-right: 10px;
+  color: var(--color-primary);
+}
+
+.plan-card .btn {
+  margin-top: auto;
+  text-align: center;
 }
 
 /* ---------- ÜRÜNLER ---------- */
@@ -514,6 +574,10 @@ main:focus {
   font-weight: 700;
 }
 
+.section-alt .steps li::before {
+  border-color: var(--color-bg-alt);
+}
+
 .steps li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -553,6 +617,57 @@ main:focus {
   margin-top: 16px;
   color: var(--color-muted);
   font-style: normal;
+}
+
+/* ---------- SIKÇA SORULAN SORULAR ---------- */
+.faq {
+  max-width: 760px;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+" / "";
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 0.25s;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary:hover {
+  color: var(--color-primary);
+}
+
+.faq details p {
+  max-width: 62ch;
+  padding-bottom: 22px;
+  color: var(--color-muted);
 }
 
 /* ---------- İLETİŞİM ---------- */
@@ -764,6 +879,112 @@ address a {
   font-size: 0.9rem;
 }
 
+/* ---------- ANİMASYONLAR ---------- */
+.plan-card {
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+}
+
+/* Ürün görseli yakınlaşır; yazı alanı görselin üstünde kalır */
+.product-card img {
+  transition: transform 0.35s;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.product-body {
+  position: relative;
+  background-color: var(--color-surface);
+}
+
+@keyframes kart-belir {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes parlama {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(207, 174, 136, 0);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(207, 174, 136, 0.35);
+  }
+}
+
+@keyframes cevap-ac {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Hareket azaltma ayarı açık olan kullanıcılarda animasyon çalışmaz */
+@media (prefers-reduced-motion: no-preference) {
+  .plan-featured {
+    animation: parlama 2.8s ease-in-out infinite;
+  }
+
+  .faq details[open] p {
+    animation: cevap-ac 0.3s ease;
+  }
+
+  /* Kaydırdıkça beliren kartlar. Desteklemeyen tarayıcıda kartlar normal görünür. */
+  @supports (animation-timeline: view()) {
+    .service,
+    .plan-card,
+    .product-card,
+    .steps li,
+    .review {
+      animation: kart-belir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .plan-featured {
+      animation: kart-belir linear both, parlama 2.8s ease-in-out infinite;
+      animation-timeline: view(), auto;
+    }
+
+    /* Yan yana duran kartlar sırayla gelir */
+    .services > :nth-child(2),
+    .plans > :nth-child(2),
+    .product-grid > :nth-child(3n + 2),
+    .steps > :nth-child(2),
+    .reviews > :nth-child(2) {
+      animation-range: entry 20% entry 100%;
+    }
+
+    .services > :nth-child(3),
+    .plans > :nth-child(3),
+    .product-grid > :nth-child(3n),
+    .steps > :nth-child(3),
+    .reviews > :nth-child(3) {
+      animation-range: entry 40% entry 100%;
+    }
+
+    .steps > :nth-child(4) {
+      animation-range: entry 60% entry 100%;
+    }
+  }
+}
+
 /* ---------- RESPONSIVE ---------- */
 /* Geniş ekranda ekipmanlar, bisikletlerden kısa yatay kartlardır */
 @media (min-width: 1101px) {
@@ -778,7 +999,8 @@ address a {
   }
 }
 
-@media (max-width: 900px) {
+/* Menü, bağlantılar logonun yanına sığmadığında açılır menüye döner */
+@media (max-width: 1060px) {
   .header-inner {
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -824,6 +1046,13 @@ address a {
   .js .nav-links .nav-cta {
     margin-top: 12px;
     text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
   }
 
   /* Bisikletçi üstte, metin altta durur */
@@ -966,7 +1195,9 @@ address a {
   }
 
   .btn:hover,
-  .product-card:hover {
+  .plan-card:hover,
+  .product-card:hover,
+  .product-card:hover img {
     transform: none;
   }
 }
