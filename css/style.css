@@ -47,7 +47,7 @@ section[id] {
 }
 
 a:focus-visible,
-.btn:focus-visible {
+button:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -159,6 +159,9 @@ a {
 }
 
 .nav-links a {
+  display: inline-block;
+  padding: 10px 0;
+  white-space: nowrap;
   font-weight: 500;
   color: var(--color-muted);
 }
@@ -170,8 +173,72 @@ a {
 .nav-links .nav-cta {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  padding: 8px 18px;
+  padding: 10px 20px;
   border-radius: 999px;
+}
+
+.nav-links .nav-cta:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+/* Menü düğmesi yalnızca dar ekranda ve JavaScript açıkken görünür */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-muted);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before {
+  transform: translateY(-6px);
+}
+
+.menu-icon::after {
+  transform: translateY(6px);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background-color: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  background-color: var(--color-text);
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  background-color: var(--color-text);
+  transform: rotate(-45deg);
 }
 
 /* ---------- HERO ---------- */
@@ -362,6 +429,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
   margin-bottom: 20px;
   border: none;
 }
@@ -374,6 +442,7 @@ a {
 .form-row input,
 .form-row select,
 .form-row textarea {
+  min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--color-border);
   background-color: var(--color-bg);
@@ -432,6 +501,8 @@ address {
 }
 
 address a {
+  display: inline-block;
+  padding: 6px 0;
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -463,6 +534,11 @@ address a {
   list-style: none;
 }
 
+.footer-links a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
 .footer-links a:hover {
   color: var(--color-text);
 }
@@ -475,6 +551,53 @@ address a {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px 5% 24px;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+
+  .js .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .js .nav-links a {
+    display: block;
+    padding: 12px 0;
+    font-size: 1.1rem;
+  }
+
+  .js .nav-links .nav-cta {
+    margin-top: 12px;
+    text-align: center;
+  }
+
   .hero {
     background-image: linear-gradient(rgba(21, 24, 28, 0.85), rgba(21, 24, 28, 0.85)), url("../img/hero.svg");
   }
@@ -490,21 +613,13 @@ address a {
   }
 
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  .header-inner {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .nav-links {
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 0.9rem;
+  .contact-form {
+    padding: 24px 20px;
   }
 
   .hero {
@@ -520,5 +635,25 @@ address a {
   .reviews,
   .steps {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-inner {
+    gap: 8px 12px;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 1.2rem;
+  }
+
+  .logo img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .menu-toggle {
+    padding: 0 12px;
   }
 }
