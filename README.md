@@ -6,10 +6,15 @@ Hayali bir bisiklet tamir atölyesi ve satış noktası için hazırlanmış, ik
 - Semantik HTML5
 - CSS3: değişkenler, Grid, Flexbox, media query
 - Projeye özel SVG görseller
-- JavaScript yok
+- Az miktarda JavaScript (`js/main.js`): mobil menü ve form kontrolü. Kütüphane, paket veya derleme adımı yok.
 
 ## Sayfalar
 - `index.html`: hizmetler, ürünler, çalışma süreci, yorumlar
 - `iletisim.html`: randevu formu, çalışma saatleri, adres
 
-Form yalnızca arayüz örneğidir; bir sunucuya bağlı değildir.
+Form yalnızca arayüz örneğidir; bir sunucuya bağlı değildir. Alanlar tarayıcıda kontrol edilir, bilgiler hiçbir yere gönderilmez veya kaydedilmez.
+
+Ürün kartlarındaki "Bilgi al" bağlantıları formu ilgili ürünle doldurur (`iletisim.html?urun=...`). Yeni ürün eklerken `js/main.js` içindeki `PRODUCTS` listesini de güncelleyin.
+
+## Çalıştırma
+`index.html` dosyasını tarayıcıda açmak yeterlidir.
