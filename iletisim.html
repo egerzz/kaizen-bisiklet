@@ -4,11 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Randevu | Kaizen Bisiklet</title>
+  <meta name="description" content="Kaizen Bisiklet için servis randevusu formu, çalışma saatleri, adres ve iletişim bilgileri.">
+  <meta name="theme-color" content="#242b33">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kaizen Bisiklet">
+  <meta property="og:title" content="Randevu | Kaizen Bisiklet">
+  <meta property="og:description" content="Kaizen Bisiklet için servis randevusu formu, çalışma saatleri, adres ve iletişim bilgileri.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a href="#icerik" class="skip-link">İçeriğe geç</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -16,19 +28,23 @@
         <img src="img/logo.svg" alt="Kaizen Bisiklet logosu" width="40" height="40">
         <span>Kaizen<strong>Bisiklet</strong></span>
       </a>
-      <nav aria-label="Ana menü">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="ana-menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menü
+      </button>
+      <nav id="ana-menu" class="site-nav" aria-label="Ana menü">
         <ul class="nav-links">
           <li><a href="index.html#hizmetler">Hizmetler</a></li>
           <li><a href="index.html#urunler">Ürünler</a></li>
           <li><a href="index.html#surec">Nasıl Çalışırız?</a></li>
           <li><a href="index.html#yorumlar">Yorumlar</a></li>
-          <li><a href="iletisim.html" class="nav-cta">Randevu Al</a></li>
+          <li><a href="iletisim.html" class="nav-cta" aria-current="page">Randevu Al</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="section">
+  <main id="icerik" class="section" tabindex="-1">
     <div class="container contact-layout">
 
       <section class="contact-form-wrap">
@@ -36,19 +52,21 @@
         <p class="section-desc">Formu doldurun, 1 iş günü içinde size dönüş yapalım.</p>
 
         <form class="contact-form" action="#" method="post">
+          <p class="form-note"><span class="required">*</span> işaretli alanlar zorunludur.</p>
+
           <div class="form-row">
-            <label for="adsoyad">Ad Soyad</label>
+            <label for="adsoyad">Ad Soyad <span class="required" aria-hidden="true">*</span></label>
             <input type="text" id="adsoyad" name="adsoyad" placeholder="Örn. Ayşe Yılmaz" autocomplete="name" required>
           </div>
 
           <div class="form-row">
-            <label for="eposta">E-posta</label>
+            <label for="eposta">E-posta <span class="required" aria-hidden="true">*</span></label>
             <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
           </div>
 
           <div class="form-row">
             <label for="telefon">Telefon</label>
-            <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel">
+            <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel" pattern="[0-9+\s\(\)\-]{10,20}" title="Örn. 0532 123 45 67">
           </div>
 
           <div class="form-row">
@@ -57,14 +75,17 @@
               <option value="bakim">Periyodik Bakım</option>
               <option value="onarim">Arıza Onarımı</option>
               <option value="toplama">Özel Toplama</option>
+              <option value="urun">Ürün Bilgisi</option>
             </select>
           </div>
 
           <fieldset class="form-row">
             <legend>Bisiklet türünüz</legend>
-            <label class="radio"><input type="radio" name="bisiklet" value="sehir" checked> Şehir</label>
-            <label class="radio"><input type="radio" name="bisiklet" value="dag"> Dağ</label>
-            <label class="radio"><input type="radio" name="bisiklet" value="yol"> Yol</label>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="bisiklet" value="sehir" checked> Şehir</label>
+              <label class="radio"><input type="radio" name="bisiklet" value="dag"> Dağ</label>
+              <label class="radio"><input type="radio" name="bisiklet" value="yol"> Yol</label>
+            </div>
           </fieldset>
 
           <div class="form-row">
@@ -74,6 +95,12 @@
 
           <button type="submit" class="btn btn-primary">Gönder</button>
         </form>
+
+        <div class="form-result" tabindex="-1" hidden>
+          <h2>Formunuz eksiksiz</h2>
+          <p>Bu site bir portföy demosu olduğu için bilgileriniz hiçbir yere gönderilmedi ve kaydedilmedi.</p>
+          <button type="button" class="btn btn-outline">Forma dön</button>
+        </div>
       </section>
 
       <aside class="contact-info">

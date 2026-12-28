@@ -4,11 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaizen Bisiklet | Tamir Atölyesi ve Satış</title>
+  <meta name="description" content="Eskişehir'de bisiklet tamir atölyesi ve satış noktası: periyodik bakım, arıza onarımı, özel toplama, bisiklet ve ekipman.">
+  <meta name="theme-color" content="#242b33">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kaizen Bisiklet">
+  <meta property="og:title" content="Kaizen Bisiklet | Tamir Atölyesi ve Satış">
+  <meta property="og:description" content="Eskişehir'de bisiklet tamir atölyesi ve satış noktası: periyodik bakım, arıza onarımı, özel toplama, bisiklet ve ekipman.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a href="#icerik" class="skip-link">İçeriğe geç</a>
 
   <!-- ================= HEADER ================= -->
   <header class="site-header">
@@ -17,7 +29,11 @@
         <img src="img/logo.svg" alt="Kaizen Bisiklet logosu" width="40" height="40">
         <span>Kaizen<strong>Bisiklet</strong></span>
       </a>
-      <nav aria-label="Ana menü">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="ana-menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menü
+      </button>
+      <nav id="ana-menu" class="site-nav" aria-label="Ana menü">
         <ul class="nav-links">
           <li><a href="#hizmetler">Hizmetler</a></li>
           <li><a href="#urunler">Ürünler</a></li>
@@ -29,7 +45,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="icerik" tabindex="-1">
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container hero-content">
@@ -45,21 +61,23 @@
 
     <!-- ================= HİZMETLER ================= -->
     <section id="hizmetler" class="section">
-      <div class="container">
-        <h2 class="section-title">Atölye Hizmetleri</h2>
-        <p class="section-desc">Patlak lastikten sıfırdan toplamaya kadar bisikletle ilgili her işte yanınızdayız.</p>
+      <div class="container services-layout">
+        <div>
+          <h2 class="section-title">Atölye Hizmetleri</h2>
+          <p class="section-desc">Patlak lastikten sıfırdan toplamaya kadar bisikletle ilgili her işte yanınızdayız.</p>
+        </div>
         <div class="services">
-          <article class="service-card">
+          <article class="service">
             <span class="service-number">01</span>
             <h3>Periyodik Bakım</h3>
             <p>Fren ve vites ayarı, zincir temizliği, yağlama ve genel güvenlik kontrolü.</p>
           </article>
-          <article class="service-card">
+          <article class="service">
             <span class="service-number">02</span>
             <h3>Arıza Onarımı</h3>
             <p>Lastik, jant, aktarma ve fren arızalarını parça değişimiyle birlikte gideriyoruz.</p>
           </article>
-          <article class="service-card">
+          <article class="service">
             <span class="service-number">03</span>
             <h3>Özel Toplama</h3>
             <p>Boyunuza, bütçenize ve rotanıza göre parçaları birlikte seçip bisikletinizi topluyoruz.</p>
@@ -81,6 +99,7 @@
               <h3>Şehir Bisikleti</h3>
               <p>7 vites, çamurluk ve ön sepet dahil.</p>
               <p class="price">12.900 TL</p>
+              <a class="product-link" href="iletisim.html?urun=sehir-bisikleti">Bilgi al<span class="visually-hidden">: Şehir Bisikleti</span></a>
             </div>
           </article>
           <article class="product-card">
@@ -89,6 +108,7 @@
               <h3>Dağ Bisikleti</h3>
               <p>21 vites, disk fren, 29 jant.</p>
               <p class="price">18.500 TL</p>
+              <a class="product-link" href="iletisim.html?urun=dag-bisikleti">Bilgi al<span class="visually-hidden">: Dağ Bisikleti</span></a>
             </div>
           </article>
           <article class="product-card">
@@ -98,31 +118,35 @@
               <h3>Yol Bisikleti</h3>
               <p>Alüminyum kadro, 16 vites, hafif yapı.</p>
               <p class="price">24.750 TL</p>
+              <a class="product-link" href="iletisim.html?urun=yol-bisikleti">Bilgi al<span class="visually-hidden">: Yol Bisikleti</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card product-card-small">
             <img src="img/kask.svg" alt="Havalandırmalı bisiklet kaskı" width="400" height="300">
             <div class="product-body">
               <h3>Bisiklet Kaskı</h3>
               <p>Ayarlanabilir, havalandırmalı, hafif.</p>
               <p class="price">1.450 TL</p>
+              <a class="product-link" href="iletisim.html?urun=kask">Bilgi al<span class="visually-hidden">: Bisiklet Kaskı</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card product-card-small">
             <img src="img/far-seti.svg" alt="Ön far ve arka stop lambası" width="400" height="300">
             <div class="product-body">
               <h3>Far Seti</h3>
               <p>USB şarjlı ön far ve arka stop.</p>
               <p class="price">650 TL</p>
+              <a class="product-link" href="iletisim.html?urun=far-seti">Bilgi al<span class="visually-hidden">: Far Seti</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card product-card-small">
             <span class="badge">Son 2 Adet</span>
             <img src="img/kilit.svg" alt="U tipi bisiklet kilidi" width="400" height="300">
             <div class="product-body">
               <h3>U Kilit</h3>
               <p>Sertleştirilmiş çelik, 2 anahtarlı.</p>
               <p class="price">900 TL</p>
+              <a class="product-link" href="iletisim.html?urun=kilit">Bilgi al<span class="visually-hidden">: U Kilit</span></a>
             </div>
           </article>
         </div>
