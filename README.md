@@ -5,7 +5,8 @@ Hayali bir bisiklet tamir atölyesi ve satış noktası için hazırlanmış, ik
 ## Kullanılanlar
 - Semantik HTML5
 - CSS3: değişkenler, Grid, Flexbox, media query
-- Projeye özel SVG görseller
+- Projeye özel SVG logo ve zincir çizimleri
+- Unsplash fotoğrafları (`img/foto/`, WebP)
 - Az miktarda JavaScript (`js/main.js`): mobil menü ve form kontrolü. Kütüphane, paket veya derleme adımı yok.
 
 ## Sayfalar
@@ -18,3 +19,14 @@ Form yalnızca arayüz örneğidir; bir sunucuya bağlı değildir. Alanlar tara
 
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda açmak yeterlidir.
+
+## Fotoğraf kaynakları
+Fotoğraflar [Unsplash lisansı](https://unsplash.com/license) ile ücretsiz kullanılmaktadır.
+
+- `hero-*.webp`: https://unsplash.com/photos/3YLSYdBe1Go
+- `sehir-bisikleti.webp`: https://unsplash.com/photos/yVpezRysy1k
+- `dag-bisikleti.webp`: https://unsplash.com/photos/12LTye4WA-Q
+- `yol-bisikleti.webp`: https://unsplash.com/photos/yjAFnkLtKY0
+- `kask.webp`: https://unsplash.com/photos/f6My6grkxv0
+- `far-seti.webp`: https://unsplash.com/photos/t5VZKeveQwI
+- `kilit.webp`: https://unsplash.com/photos/sOhGD0wIEEI

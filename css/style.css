@@ -13,7 +13,7 @@
   --color-bg-alt: #0e1817;
   --color-surface: #14211f;
   --color-footer: #070d0c;
-  --color-image: #0e1817; /* ürün görsellerinin zemini */
+  --color-image: #0e1817; /* fotoğraf yüklenene kadar görünen zemin */
   --color-border: #283936;
   --color-field-border: #839892;
   --color-error: #f0958a;
@@ -408,10 +408,17 @@ main:focus {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background-color: var(--color-image);
+}
+
+/* Kilit karesi gündüz çekildiği için diğerlerinin tonuna çekilir */
+.product-card img[src*="kilit"] {
+  filter: brightness(0.75) saturate(0.7);
 }
 
 .badge {
   position: absolute;
+  z-index: 1;
   top: 10px;
   left: 10px;
   background-color: var(--color-primary);
@@ -768,8 +775,6 @@ address a {
   .product-card-small img {
     height: 100%;
     aspect-ratio: auto;
-    object-fit: contain;
-    background-color: var(--color-image);
   }
 }
 
@@ -917,8 +922,6 @@ address a {
   .product-card img {
     height: 100%;
     aspect-ratio: auto;
-    object-fit: contain;
-    background-color: var(--color-image);
   }
 
   .product-body {
